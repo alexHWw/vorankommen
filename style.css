@@ -1,0 +1,194 @@
+/* Vorankommen – Design "Tagesring"
+   Farbiger Kopfbereich (Indigo) + weißes Blatt, das darüber liegt.
+   Eine einzige auffällige Sache: der Tagesring auf "Heute". Der Rest bleibt ruhig. */
+:root {
+  --nebel: #edf0f7;     /* Hintergrund */
+  --papier: #ffffff;    /* Blatt, Gruppen */
+  --nacht: #141b34;     /* Text, Navigation */
+  --indigo: #3b30d9;    /* Kopfbereich, Hauptknöpfe */
+  --indigo-tief: #2a21b0;
+  --sonne: #ffd23f;     /* erledigt */
+  --koralle: #ff7a59;   /* Ausrutscher, Warnung */
+  --grau: #6a7189;
+  --linie: #dce0ec;
+  --auf-indigo: #ffffff;
+  --auf-indigo-leise: rgba(255, 255, 255, .68);
+
+  --r-blatt: 28px; --r-gruppe: 20px; --r-feld: 14px;
+  --tap: 56px;
+  --schrift: system-ui, Roboto, "Segoe UI", -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nebel: #0d1122; --papier: #182038; --nacht: #eef0f8; --indigo: #2c23b3; --indigo-tief: #201a8a;
+    --grau: #98a0bc; --linie: #263052;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--nebel); color: var(--nacht); }
+body {
+  font: 400 17px/1.5 var(--schrift); min-height: 100dvh;
+  padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+main { max-width: 560px; margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
+
+/* ---------- Kopfbereich ---------- */
+.panel {
+  background: var(--indigo); color: var(--auf-indigo);
+  padding: calc(20px + env(safe-area-inset-top)) 24px 56px;
+}
+.panel .datum { font-size: 15px; color: var(--auf-indigo-leise); margin: 0; }
+.panel h1 { font-size: 30px; line-height: 1.15; font-weight: 750; letter-spacing: -0.025em; margin: 4px 0 0; max-width: 18ch; }
+.panel p { color: var(--auf-indigo-leise); margin: 8px 0 0; max-width: 34ch; }
+.panel .zahl { font-size: 56px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; font-variant-numeric: tabular-nums; margin-top: 14px; color: var(--auf-indigo); }
+.panel .zahl small { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--auf-indigo-leise); }
+.panel .meter { height: 10px; background: rgba(255,255,255,.18); border-radius: 99px; margin-top: 16px; overflow: hidden; }
+.panel .meter i { display: block; height: 100%; background: var(--sonne); border-radius: 99px; }
+.schritte-start { display: flex; gap: 6px; margin-bottom: 18px; }
+.schritte-start i { height: 4px; flex: 1; border-radius: 99px; background: rgba(255,255,255,.22); }
+.schritte-start i.on { background: var(--sonne); }
+
+/* Tagesring */
+.ringzeile { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
+.ring { width: 148px; height: 148px; flex: none; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 14; stroke-linecap: round; stroke: rgba(255,255,255,.16); transition: stroke .35s ease; }
+.ring circle.d { stroke: var(--sonne); }
+.ring circle.s { stroke: var(--koralle); }
+.ring .mitte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring .mitte b { font-size: 44px; font-weight: 800; letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring .mitte span { font-size: 13px; color: var(--auf-indigo-leise); }
+.ringtext h1 { font-size: 26px; }
+
+/* ---------- Blatt ---------- */
+.blatt {
+  background: var(--nebel); border-radius: var(--r-blatt) var(--r-blatt) 0 0;
+  margin-top: -28px; padding: 22px 16px 8px; position: relative; min-height: 50vh;
+}
+h2 { font-size: 15px; font-weight: 650; color: var(--grau); margin: 26px 8px 10px; letter-spacing: 0; }
+.blatt > h2:first-child { margin-top: 6px; }
+h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 4px; }
+p { margin: 6px 0; }
+.muted { color: var(--grau); }
+.small { font-size: 15px; }
+
+/* Gruppen statt einzelner Karten */
+.card, .gruppe { background: var(--papier); border-radius: var(--r-gruppe); padding: 18px; margin: 0 0 10px; }
+.gruppe { padding: 0; overflow: hidden; }
+.gruppe > * + * { border-top: 1px solid var(--linie); }
+.card.warm { background: color-mix(in srgb, var(--sonne) 22%, var(--papier)); }
+.card.slip { background: color-mix(in srgb, var(--koralle) 16%, var(--papier)); }
+.card.tip { background: transparent; border: 1.5px solid var(--linie); }
+.tip .src { font-size: 13px; color: var(--grau); margin-top: 8px; }
+.tip b { font-size: 15px; color: var(--grau); font-weight: 650; }
+.row { display: flex; align-items: center; gap: 12px; }
+.grow { flex: 1; min-width: 0; }
+
+/* Aufgaben-Zeilen */
+.task { display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 76px; }
+.task .label { font-weight: 650; font-size: 17px; line-height: 1.3; }
+.task .sub { font-size: 14px; color: var(--grau); margin-top: 2px; }
+.task.done .label { color: var(--grau); }
+.task.slip { background: color-mix(in srgb, var(--koralle) 12%, var(--papier)); }
+.task .hinweis { font-size: 14px; margin-top: 6px; }
+.check {
+  width: 48px; height: 48px; border-radius: 50%; flex: none; padding: 0;
+  border: 2.5px solid var(--linie); background: transparent; display: grid; place-items: center;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.check svg { width: 22px; height: 22px; stroke: transparent; }
+.check.done { background: var(--sonne); border-color: var(--sonne); }
+.check.done svg { stroke: #141b34; }
+.check:active { transform: scale(.9); }
+.task.done .check.done { animation: plopp .32s ease; }
+@keyframes plopp { 50% { transform: scale(1.15); } }
+
+/* Knöpfe */
+button, .btn { font: inherit; cursor: pointer; border: none; color: inherit; }
+.btn { min-height: var(--tap); border-radius: 99px; padding: 0 22px; font-weight: 650; font-size: 17px; width: 100%; display: flex; align-items: center; justify-content: center; }
+.btn-primary { background: var(--indigo); color: #fff; }
+.btn-primary[disabled] { opacity: .4; }
+.panel .btn-primary { background: var(--sonne); color: #141b34; }
+.btn-ghost { background: var(--papier); color: var(--nacht); border: 1.5px solid var(--linie); }
+.btn-link { background: none; color: var(--grau); min-height: 44px; padding: 0 6px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.stack > * + * { margin-top: 10px; }
+.aktion { margin-top: 18px; }
+
+/* Auswahl */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip { min-height: 46px; padding: 0 16px; border-radius: 99px; background: var(--papier); border: 1.5px solid var(--linie); font-size: 16px; font-weight: 550; }
+.chip.on { background: var(--nacht); border-color: var(--nacht); color: var(--nebel); }
+.wahl { display: flex; flex-direction: column; gap: 8px; }
+.wahl .btn { justify-content: flex-start; border-radius: var(--r-feld); text-align: left; }
+
+/* Eingaben */
+label.field { display: block; margin: 14px 0; }
+label.field span { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+input, textarea, select {
+  font: inherit; width: 100%; min-height: 54px; padding: 12px 16px; border-radius: var(--r-feld);
+  border: 1.5px solid var(--linie); background: var(--papier); color: var(--nacht);
+}
+input:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px color-mix(in srgb, var(--indigo) 20%, transparent); }
+.card label.field:first-of-type { margin-top: 10px; }
+
+/* Fortschritt */
+.bar { height: 10px; background: var(--linie); border-radius: 99px; overflow: hidden; margin: 10px 0 6px; }
+.bar > i { display: block; height: 100%; background: var(--indigo); border-radius: 99px; }
+.dots { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-top: 12px; }
+.dots i { aspect-ratio: 1; border-radius: 3px; background: var(--linie); }
+.dots i.d { background: var(--sonne); }
+.dots i.s { background: var(--koralle); }
+.steps { list-style: none; padding: 0; margin: 6px 0 12px; counter-reset: s; }
+.steps li { padding: 10px 0; display: flex; gap: 12px; align-items: baseline; border-bottom: 1px solid var(--linie); }
+.steps li:last-child { border: none; }
+.steps li::before { counter-increment: s; content: counter(s); font-weight: 800; color: var(--grau); width: 18px; flex: none; font-variant-numeric: tabular-nums; }
+.steps li.ok { color: var(--grau); }
+.steps li.ok::before { content: "✓"; color: var(--indigo); }
+.steps li.cur { font-weight: 700; }
+.steps li.cur::before { color: var(--indigo); }
+
+/* Stufen als senkrechter Weg */
+.weg { padding: 6px 18px; }
+.stufe { display: flex; gap: 14px; align-items: center; padding: 12px 0; position: relative; }
+.stufe b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--nebel); border: 2px solid var(--linie); flex: none; font-size: 14px; z-index: 1; }
+.stufe + .stufe::before { content: ""; position: absolute; left: 14px; top: -12px; height: 24px; width: 2px; background: var(--linie); }
+.stufe.ok b { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+.stufe.cur b { background: var(--sonne); border-color: var(--sonne); color: #141b34; }
+.stufe.cur span { font-weight: 700; }
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linie); border-radius: var(--r-feld); overflow: hidden; margin-top: 10px; }
+.grid3 div { background: var(--papier); padding: 12px 6px; text-align: center; font-size: 13px; color: var(--grau); }
+.grid3 strong { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; color: var(--nacht); font-variant-numeric: tabular-nums; }
+.card.warm .grid3 div { background: var(--papier); }
+.badge { display: inline-block; background: var(--sonne); color: #141b34; border-radius: 99px; padding: 3px 12px; font-size: 14px; font-weight: 700; margin-top: 8px; }
+details > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; list-style: none; }
+details > summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--grau); }
+details[open] > summary::after { content: "–"; }
+details.gruppe > summary { padding: 6px 18px; }
+details.gruppe[open] > summary { border-bottom: 1px solid var(--linie); }
+details.gruppe > div, details.gruppe > .inhalt { padding: 4px 18px 18px; }
+
+/* ---------- Navigation: schwebende Leiste ---------- */
+.tabs {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom));
+  width: min(420px, calc(100% - 28px)); display: grid; grid-template-columns: repeat(4, 1fr);
+  background: #141b34; border-radius: 99px; padding: 6px; z-index: 5;
+  box-shadow: 0 10px 30px rgba(20, 27, 52, .28);
+}
+@media (prefers-color-scheme: dark) { .tabs { background: #222b4a; box-shadow: none; } }
+.tabs button { background: none; border-radius: 99px; min-height: 54px; color: rgba(255,255,255,.6); font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; }
+.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tabs button.active { background: var(--sonne); color: #141b34; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(92px + env(safe-area-inset-bottom));
+  background: var(--sonne); color: #141b34; padding: 12px 20px; border-radius: 99px; font-weight: 650; font-size: 15px;
+  z-index: 10; max-width: calc(100vw - 32px); text-align: center; box-shadow: 0 8px 24px rgba(20,27,52,.2);
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important; } }

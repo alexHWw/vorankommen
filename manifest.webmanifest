@@ -1,0 +1,17 @@
+﻿{
+  "name": "Vorankommen – Erfolgs-App",
+  "short_name": "Vorankommen",
+  "description": "Geld, Beruf, Gewohnheiten – in 30 Sekunden am Tag. Daten bleiben auf deinem Gerät.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#3b30d9",
+  "theme_color": "#3b30d9",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
